@@ -10,4 +10,33 @@ spring:
     config:
       server:
         native:
-          search-locations: classpath:/config
+          search-locations:
+            - file:./config
+            - file:./config/{application}
+            - classpath:/config/
+            - classpath:/config/{application}
+          fail-fast: false
+          default-label: main
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+    enabled-by-default: true
+  endpoint:
+    health:
+      enabled: true
+      show-details: always
+    env:
+      enabled: true
+    configprops:
+      enabled: true
+
+logging:
+  level:
+    org.springframework.cloud.config: TRACE
+    org.springframework.cloud.config.server: DEBUG
+    org.springframework.cloud.config.server.environment: TRACE
+    org.springframework.boot.context.config: DEBUG
+    org.springframework.web: DEBUG
