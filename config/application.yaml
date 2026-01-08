@@ -1,8 +1,33 @@
+# Общие настройки
 spring:
   application:
-    name: default-config
+    name: microservices-config
 
+# Общие настройки Eureka
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: http://service-discovery:8761/eureka/
+    enabled: true
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 30
+    lease-expiration-duration-in-seconds: 90
+
+# Общие настройки Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# Общие настройки логирования
+logging:
+  level:
+    org.springframework: INFO
+    org.springframework.cloud: INFO

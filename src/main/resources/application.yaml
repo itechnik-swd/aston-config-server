@@ -11,32 +11,23 @@ spring:
       server:
         native:
           search-locations:
-            - file:./config
-            - file:./config/{application}
+            - file:/config/
+            - file:/app/config/
             - classpath:/config/
-            - classpath:/config/{application}
-          fail-fast: false
-          default-label: main
+          # Включаем возможность запроса любых имен приложений
+          accept-empty: true
+
+logging:
+  level:
+    org.springframework.cloud.config.server: DEBUG
+    org.springframework.cloud.config.server.environment: TRACE
+    root: INFO
 
 management:
   endpoints:
     web:
       exposure:
-        include: "*"
-    enabled-by-default: true
+        include: health,info,env
   endpoint:
     health:
-      enabled: true
       show-details: always
-    env:
-      enabled: true
-    configprops:
-      enabled: true
-
-logging:
-  level:
-    org.springframework.cloud.config: TRACE
-    org.springframework.cloud.config.server: DEBUG
-    org.springframework.cloud.config.server.environment: TRACE
-    org.springframework.boot.context.config: DEBUG
-    org.springframework.web: DEBUG

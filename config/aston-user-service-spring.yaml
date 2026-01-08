@@ -8,7 +8,7 @@ spring:
     name: aston-user-service-spring
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/userdb
+    url: jdbc:postgresql://postgres:5432/userdb
     username: postgres
     password: password
     driver-class-name: org.postgresql.Driver
@@ -33,7 +33,7 @@ spring:
     time-zone: UTC
 
   kafka:
-    bootstrap-servers: localhost:9092
+    bootstrap-servers: kafka:9092
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
@@ -45,13 +45,25 @@ app:
     topics:
       user-events: user-events-topic
 
+# Eureka instance настройки
 eureka:
-  client:
-    service-url:
-      defaultZone: http://localhost:8761/eureka/
   instance:
-    prefer-ip-address: true
-    instance-id: ${spring.application.name}:${server.port}
+    hostname: user-service
+    instance-id: ${spring.application.name}:${spring.cloud.client.ip-address}:${server.port}
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      userService:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 5000
+
+# Actuator дополнительные настройки
+management:
+  health:
+    db:
+      enabled: true
 
 logging:
   level:
